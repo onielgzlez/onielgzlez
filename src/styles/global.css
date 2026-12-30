@@ -68,7 +68,8 @@
 /* ------------------------------------------------------------------ */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  /* The fixed header is about 6rem tall; each section adds 5rem of its own padding. */
+  scroll-padding-top: 3rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -106,32 +107,6 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Atmosphere — grid + grain overlays                                 */
-/* ------------------------------------------------------------------ */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-accent) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-accent) 6%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
-}
-
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.025;
-}
-
-/* Accent glow used behind the hero */
-.glow {
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-accent) 35%, transparent),
-    transparent
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /*  Motion                                                             */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
@@ -144,26 +119,6 @@ body {
     from {
       opacity: 0;
       transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  /* Lower sections — scroll-driven reveal (no JS), with safe fallback */
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 28%;
-    }
-  }
-
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
     }
     to {
       opacity: 1;

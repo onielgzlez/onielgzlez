@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
@@ -40,9 +40,26 @@ test('localized pages have translated content, metadata and stable direct links'
     assert.ok(!html.includes('location.replace'));
     for (const target of ['en', 'es', 'pt-br']) assert.ok(html.includes(`href="/${target}/"`));
     const dictionary = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url)));
-    assert.equal(dictionary.projects.length, 10);
+    const projects = [...dictionary.featuredProjects, ...dictionary.moreProjects];
+    assert.equal(dictionary.featuredProjects.length, 4);
+    assert.equal(projects.length, 14);
     assert.equal(dictionary.experience.length, 5);
-    for (const project of dictionary.projects) assert.ok(html.includes(project.description.replaceAll('&', '&amp;')));
+    for (const project of projects) assert.ok(html.includes(project.description.replaceAll('&', '&amp;')));
+    // A bare profile link shows nothing about the project it is attached to.
+    assert.ok(!html.includes('href="https://github.com/onielgzlez"'));
   }
   assert.ok(root.includes('Hi, I’m'), 'English remains available when JavaScript is disabled');
+});
+
+test('featured projects show a described screenshot that exists in the build', () => {
+  for (const locale of ['en', 'es', 'pt-br']) {
+    const html = readFileSync(new URL(`../dist/${locale}/index.html`, import.meta.url), 'utf8');
+    const images = [...html.matchAll(/<img\b[^>]*>/g)].map(([tag]) => tag);
+    assert.equal(images.length, 4);
+    for (const image of images) {
+      assert.match(image, /alt="[^"]+"/);
+      const src = image.match(/ src="([^"]+)"/)[1];
+      assert.ok(existsSync(new URL(`../dist${src}`, import.meta.url)), src);
+    }
+  }
 });

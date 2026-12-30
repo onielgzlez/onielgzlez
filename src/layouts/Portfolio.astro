@@ -1,13 +1,13 @@
 ---
 import "../styles/global.css";
-import ProjectCard from "../components/ProjectCard.astro";
+import FeaturedProject from "../components/FeaturedProject.astro";
 import Analytics from '@vercel/analytics/astro'
 
 import { dictionaries, locales, languageTags, type Locale } from '../i18n';
 
 interface Props { locale: Locale; detectLocale?: boolean; }
 const { locale, detectLocale = false } = Astro.props;
-const { navLinks, projects, stack, experience, ui } = dictionaries[locale];
+const { navLinks, featuredProjects, moreProjects, stack, experience, ui } = dictionaries[locale];
 const canonical = new URL(`/${locale}/`, Astro.site);
 const year = new Date().getFullYear();
 ---
@@ -58,18 +58,15 @@ const year = new Date().getFullYear();
   </head>
 
   <body>
-    <!-- fixed grain overlay -->
-    <div class="grain pointer-events-none fixed inset-0 z-50" aria-hidden="true"></div>
-
     <!-- ============================ HEADER ============================ -->
     <header
-      class="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950/70 backdrop-blur-xl"
+      class="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950/90 px-6 backdrop-blur-xl"
     >
       <nav
-        class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+        class="mx-auto flex max-w-6xl items-center justify-between gap-2 pt-4"
         aria-label={ui.navigation}
       >
-        <a href="#top" class="group flex items-center gap-1 font-display text-lg font-medium tracking-tight">
+        <a href="#top" class="group flex items-center font-display text-lg font-medium tracking-tight">
           <span class="text-fog">ONIDEVTI</span><span class="text-accent">.dev</span>
         </a>
 
@@ -88,64 +85,45 @@ const year = new Date().getFullYear();
           }
         </ul>
 
-        <div class="flex items-center gap-3">
-          <button
-            id="theme-toggle"
-            type="button"
-            aria-label={ui.theme}
-            class="grid h-9 w-9 place-items-center rounded-full border border-line text-mist transition-all duration-300 hover:border-accent/50 hover:text-accent"
-          >
-            <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </button>
-
-          <a
-            href="#contacto"
-            class="rounded-full border border-accent/30 bg-accent/5 px-4 py-1.5 font-mono text-xs text-accent transition-all duration-300 hover:border-accent/60 hover:bg-accent/10"
-          >
-            {ui.talk}
-          </a>
-        </div>
+        <a
+          href="#contacto"
+          class="whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-2.5 py-1.5 font-mono text-xs text-accent sm:px-4 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10"
+        >
+          {ui.talk}
+        </a>
       </nav>
-      <nav aria-label={ui.language} class="mx-auto flex max-w-6xl justify-end gap-4 px-6 pb-3 font-mono text-xs">
-        {locales.map((language) => (
-          <a href={`/${language}/`} lang={languageTags[language]} hreflang={languageTags[language]}
-            aria-current={locale === language ? 'page' : undefined}
-            class:list={["transition-colors hover:text-accent", locale === language ? "text-accent underline underline-offset-4" : "text-mist"]}>
-            {{ en: 'English', es: 'Español', 'pt-br': 'Português (BR)' }[language]}
-          </a>
-        ))}
-      </nav>
+      <div class="mx-auto flex max-w-6xl items-center justify-end gap-4 py-2">
+        <nav aria-label={ui.language} class="flex gap-4 font-mono text-xs">
+          {locales.map((language) => (
+            <a href={`/${language}/`} lang={languageTags[language]} hreflang={languageTags[language]}
+              aria-current={locale === language ? 'page' : undefined}
+              class:list={["transition-colors hover:text-accent", locale === language ? "text-accent underline underline-offset-4" : "text-mist"]}>
+              {{ en: 'English', es: 'Español', 'pt-br': 'Português (BR)' }[language]}
+            </a>
+          ))}
+        </nav>
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label={ui.theme}
+          class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-mist transition-all duration-300 hover:border-accent/50 hover:text-accent"
+        >
+          <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <main id="top">
       <!-- ============================ HERO ============================ -->
-      <section class="relative overflow-hidden px-6 pb-24 pt-36 sm:pt-44">
-        <div class="bg-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
-        <div
-          class="glow pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[520px] -translate-x-1/2 opacity-50 blur-2xl"
-          aria-hidden="true"
-        >
-        </div>
-
-        <div class="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
+      <section class="px-6 pb-12 pt-36 sm:pt-40">
+        <div class="mx-auto max-w-6xl">
           <div>
-            <p
-              class="load-in mb-7 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-1.5 font-mono text-xs text-mist"
-              style="animation-delay: 0.05s"
-            >
-              <span class="relative flex h-2 w-2">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
-              </span>
-              {ui.available}
-            </p>
-
             <h1 class="font-display text-[2.6rem] font-medium leading-[1.04] tracking-tight text-fog sm:text-6xl lg:text-[4.1rem]">
               <span class="load-in block text-mist text-2xl font-normal sm:text-3xl" style="animation-delay: 0.12s">{ui.hello}</span>
               <span class="load-in block italic text-accent" style="animation-delay: 0.2s">Oniel González.</span>
@@ -160,17 +138,14 @@ const year = new Date().getFullYear();
             >
               {ui.intro}
             </p>
+            <p class="load-in mt-4 text-base text-fog sm:text-lg" style="animation-delay: 0.48s">{ui.available}.</p>
 
             <div class="load-in mt-10 flex flex-wrap items-center gap-4" style="animation-delay: 0.54s">
               <a
                 href="#proyectos"
-                class="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent shadow-[0_0_0_0_rgba(94,234,212,0.5)] transition-all duration-300 hover:bg-accent-soft hover:shadow-[0_0_28px_-4px_rgba(94,234,212,0.55)]"
+                class="inline-flex items-center rounded-full border border-transparent bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors duration-300 hover:bg-accent-soft"
               >
                 {ui.viewProjects}
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-y-0.5">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
               </a>
               <a
                 href={ui.cvUrl}
@@ -198,44 +173,15 @@ const year = new Date().getFullYear();
               </a>
             </div>
           </div>
-
-          <!-- decorative terminal -->
-          <div
-            class="load-in relative hidden lg:block"
-            style="animation-delay: 0.66s"
-            aria-hidden="true"
-          >
-            <div class="overflow-hidden rounded-2xl border border-line bg-ink-900/80 shadow-2xl shadow-black/40 backdrop-blur">
-              <div class="flex items-center gap-2 border-b border-line px-4 py-3">
-                <span class="h-3 w-3 rounded-full bg-fog/15"></span>
-                <span class="h-3 w-3 rounded-full bg-fog/15"></span>
-                <span class="h-3 w-3 rounded-full bg-accent/50"></span>
-                <span class="ml-3 font-mono text-[11px] text-mist">~/onidevti.dev</span>
-              </div>
-              <div class="space-y-3 p-6 font-mono text-[13px] leading-relaxed">
-                <p><span class="text-accent">$</span> <span class="text-mist">whoami</span></p>
-                <p class="text-fog/80">oniel — senior full-stack & tech lead</p>
-                <p class="pt-1"><span class="text-accent">$</span> <span class="text-mist">stack --top</span></p>
-                <p class="text-fog/80">laravel · astro · python · supabase · mikrotik</p>
-                <p class="pt-1"><span class="text-accent">$</span> <span class="text-mist">ai --integrations</span></p>
-                <p class="text-fog/80">mcp servers · hermes agent · n8n · whisper</p>
-                <p class="flex items-center pt-1">
-                  <span class="text-accent">$</span>
-                  <span class="ml-2 inline-block h-4 w-2 animate-pulse bg-accent/70"></span>
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- ============================ PROYECTOS ============================ -->
-      <section id="proyectos" class="scroll-mt-32 px-6 py-24">
+      <section id="proyectos" class="px-6 py-20">
         <div class="mx-auto max-w-6xl">
-          <header class="reveal mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <header class="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span class="font-mono text-xs tracking-[0.25em] text-accent/70">{ui.portfolio}</span>
-              <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
+              <h2 class="font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
                 {ui.featuredProjects}
               </h2>
             </div>
@@ -244,23 +190,39 @@ const year = new Date().getFullYear();
             </p>
           </header>
 
-          <div class="grid gap-6 lg:grid-cols-2">
-            {projects.map((p) => <ProjectCard {...p} />)}
+          <div class="space-y-16">
+            {featuredProjects.map((project, i) => <FeaturedProject {...project} eager={i === 0} />)}
           </div>
+
+          <h3 class="mt-20 font-display text-2xl font-medium text-fog sm:text-3xl">{ui.moreProjects}</h3>
+          <ul class="mt-6 divide-y divide-line border-y border-line">
+            {moreProjects.map((project) => (
+              <li class="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[220px_1fr_170px] md:items-baseline">
+                <h4 class="font-medium text-fog">{project.title}</h4>
+                <p class="text-sm leading-relaxed text-mist">{project.description}</p>
+                {project.linkUrl && (
+                  <a href={`https://${project.linkUrl}`} target="_blank" rel="noopener noreferrer"
+                    aria-label={`${project.title}: ${project.linkLabel}`}
+                    class="justify-self-start py-1 text-sm text-accent underline underline-offset-4 hover:text-fog">
+                    {project.linkLabel}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <!-- ============================ STACK ============================ -->
-      <section id="stack" class="scroll-mt-32 px-6 py-24">
+      <section id="stack" class="px-6 py-20">
         <div class="mx-auto max-w-6xl">
-          <header class="reveal mb-14">
-            <span class="font-mono text-xs tracking-[0.25em] text-accent/70">{ui.technologies}</span>
-            <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
+          <header class="mb-10">
+            <h2 class="font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
               {ui.techStack}
             </h2>
           </header>
 
-          <div class="reveal divide-y divide-line border-y border-line">
+          <div class="divide-y divide-line border-y border-line">
             {
               stack.map((group) => (
                 <div class="grid items-center gap-5 py-7 sm:grid-cols-[220px_1fr]">
@@ -282,16 +244,15 @@ const year = new Date().getFullYear();
       </section>
 
       <!-- ============================ EXPERIENCIA ============================ -->
-      <section id="experiencia" class="scroll-mt-32 px-6 py-24">
+      <section id="experiencia" class="px-6 py-20">
         <div class="mx-auto max-w-6xl">
-          <header class="reveal mb-14">
-            <span class="font-mono text-xs tracking-[0.25em] text-accent/70">{ui.career}</span>
-            <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
+          <header class="mb-10">
+            <h2 class="font-display text-4xl font-medium tracking-tight text-fog sm:text-5xl">
               {ui.experience}
             </h2>
           </header>
 
-          <ol class="reveal relative ml-2 border-l border-line">
+          <ol class="relative ml-2 border-l border-line">
             {
               experience.map((job) => (
                 <li class="relative pb-12 pl-10 last:pb-0">
@@ -299,7 +260,7 @@ const year = new Date().getFullYear();
                     class:list={[
                       "absolute -left-[7px] top-2 h-3.5 w-3.5 rounded-full border-2",
                       job.current
-                        ? "border-accent bg-accent shadow-[0_0_16px_2px_rgba(94,234,212,0.5)]"
+                        ? "border-accent bg-accent"
                         : "border-mist/50 bg-ink-950",
                     ]}
                   />
@@ -320,12 +281,12 @@ const year = new Date().getFullYear();
                   </div>
                   <p class="mt-1.5 text-mist">
                     {job.role}
-                    {job.location && <span class="text-mist/60"> · {job.location}</span>}
+                    {job.location && <span>, {job.location}</span>}
                   </p>
                   {job.details && (
                     <ul class="mt-3 space-y-1.5">
                       {job.details.map((item) => (
-                        <li class="relative pl-5 text-sm leading-relaxed text-mist/80 before:absolute before:left-0 before:top-2 before:h-1 before:w-1 before:rounded-full before:bg-accent/60">
+                        <li class="relative pl-5 text-sm leading-relaxed text-mist before:absolute before:left-0 before:top-2 before:h-1 before:w-1 before:rounded-full before:bg-accent/60">
                           {item}
                         </li>
                       ))}
@@ -339,16 +300,9 @@ const year = new Date().getFullYear();
       </section>
 
       <!-- ============================ CONTACTO ============================ -->
-      <section id="contacto" class="scroll-mt-32 px-6 py-24">
-        <div class="reveal relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-line bg-gradient-to-b from-ink-900 to-ink-850 px-8 py-20 text-center sm:px-12">
-          <div
-            class="glow pointer-events-none absolute -bottom-32 left-1/2 h-[400px] w-[400px] -translate-x-1/2 opacity-40 blur-2xl"
-            aria-hidden="true"
-          >
-          </div>
-
-          <span class="font-mono text-xs tracking-[0.25em] text-accent/70">{ui.contact}</span>
-          <h2 class="mx-auto mt-4 max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-fog sm:text-6xl">
+      <section id="contacto" class="px-6 py-20">
+        <div class="relative mx-auto max-w-6xl rounded-3xl border border-line bg-ink-900 px-6 py-16 text-center sm:px-12">
+          <h2 class="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-fog sm:text-6xl">
             {ui.contactStart} <span class="italic text-accent">{ui.contactEmphasis}</span>{ui.contactEnd}
           </h2>
 
@@ -357,10 +311,6 @@ const year = new Date().getFullYear();
             class="group mt-10 inline-flex items-center gap-3 font-display text-xl text-fog transition-colors duration-300 hover:text-accent sm:text-2xl"
           >
             <span class="border-b border-line pb-1 transition-colors duration-300 group-hover:border-accent">oniel.gzlez@gmail.com</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
           </a>
 
           <div class="mt-10 flex items-center justify-center gap-4">

@@ -22,7 +22,7 @@ pnpm preview      # previsualiza el build de producción
 ```
 src/
 ├── components/
-│   └── ProjectCard.astro    # tarjeta de proyecto
+│   └── FeaturedProject.astro # proyecto destacado con captura
 ├── pages/
 │   ├── index.astro          # entrada con detección de idioma
 │   └── [locale].astro       # rutas /en/, /es/ y /pt-br/

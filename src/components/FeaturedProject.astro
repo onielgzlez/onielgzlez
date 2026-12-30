@@ -1,0 +1,51 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  title: string;
+  image: string;
+  imageAlt: string;
+  description: string;
+  tags: string[];
+  linkLabel?: string;
+  linkUrl?: string;
+  eager?: boolean;
+}
+
+const { title, image, imageAlt, description, tags, linkLabel, linkUrl, eager = false } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*.webp', { eager: true });
+const screenshot = images[`../assets/projects/${image}.webp`];
+if (!screenshot) throw new Error(`Missing project image: ${image}`);
+---
+
+<article class="group relative grid items-center gap-6 lg:grid-cols-[3fr_2fr] lg:gap-12">
+  <Image
+    src={screenshot.default}
+    alt={imageAlt}
+    widths={[480, 720, 1080, screenshot.default.width]}
+    sizes="(min-width: 1200px) 662px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+    loading={eager ? 'eager' : 'lazy'}
+    class:list={["h-auto w-full rounded-xl border border-line transition-colors duration-300", linkUrl && "group-hover:border-accent/50"]}
+  />
+  <div>
+    <h3 class="font-display text-2xl font-medium leading-tight text-fog sm:text-3xl">{title}</h3>
+    <p class="mt-4 text-pretty leading-relaxed text-mist">{description}</p>
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li class="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-mist">{tag}</li>
+      ))}
+    </ul>
+    {linkUrl && (
+      <a
+        href={`https://${linkUrl}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-block text-sm text-accent underline underline-offset-4 after:absolute after:inset-0"
+      >
+        {linkLabel}
+      </a>
+    )}
+  </div>
+</article>

@@ -17,11 +17,39 @@
       "href": "#contacto"
     }
   ],
-  "projects": [
+  "featuredProjects": [
     {
-      "index": "01",
+      "title": "OniDev Pedidos",
+      "image": "onidev-pedidos",
+      "imageAlt": "Tablero de pedidos de OniDev Pedidos con pedidos de ejemplo en cuatro etapas",
+      "description": "Software de pedidos para restaurantes. Reúne tienda online, gestor de pedidos para Windows y apps Android para el equipo y los clientes. Los pedidos de iFood, 99Food y Keeta llegan al mismo lugar que los de la tienda. Sabor na Medida funciona con él desde diciembre de 2026.",
+      "tags": [
+        "Astro",
+        "React",
+        "Supabase",
+        "Electron",
+        "Kotlin"
+      ]
+    },
+    {
+      "title": "AI Social Studio",
+      "image": "ai-social-studio",
+      "imageAlt": "Pantalla para crear contenido de AI Social Studio",
+      "description": "Estudio para crear, revisar, programar y publicar videos en redes sociales para varias marcas. Cada publicación necesita la aprobación de una persona. También se maneja desde Telegram con Hermes, mediante su servidor MCP.",
+      "tags": [
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "Celery",
+        "Remotion",
+        "MCP"
+      ]
+    },
+    {
       "title": "Sabor na Medida Delivery",
-      "description": "Plataforma integral de delivery con tienda multilingüe, pagos PIX vía InfinitePay, integración multicanal con iFood, 99Food y Keeta mediante webhooks, panel en tiempo real, seguimiento de pedidos, impresión térmica y asistente de IA en WhatsApp (n8n + cascada multi-LLM) que toma y valida pedidos 24/7.",
+      "image": "sabor-na-medida",
+      "imageAlt": "Menú de la tienda online de Sabor na Medida",
+      "description": "Plataforma de delivery con tienda multilingüe, pagos PIX vía InfinitePay y pedidos de iFood, 99Food y Keeta. Incluye panel en tiempo real, app de escritorio con impresión térmica, envío automático de repartidores con Lalamove y un asistente de IA en WhatsApp que toma y valida pedidos.",
       "tags": [
         "Astro",
         "React",
@@ -31,54 +59,13 @@
         "WhatsApp"
       ],
       "linkLabel": "sabornamedidadelivery.com.br",
-      "linkUrl": "www.sabornamedidadelivery.com.br",
-      "featured": true
+      "linkUrl": "www.sabornamedidadelivery.com.br"
     },
     {
-      "index": "02",
-      "title": "TaskFlow",
-      "description": "Plataforma SaaS multi-tenant de gestión de proyectos para equipos de software (~25k líneas de código). Incluye un servidor MCP nativo para permitir a agentes de IA (Claude, Cursor) ejecutar tareas de forma autónoma mediante +42 endpoints protegidos por RLS.",
-      "tags": [
-        "Astro",
-        "Tailwind",
-        "PostgreSQL",
-        "Supabase",
-        "MCP"
-      ],
-      "linkLabel": "flow.onidevti.dev",
-      "linkUrl": "flow.onidevti.dev",
-      "featured": true
-    },
-    {
-      "index": "03",
-      "title": "TrakkerAi",
-      "description": "Aplicación nativa en Kotlin y Supabase publicada en Google Play para el seguimiento de gastos y gestión de presupuestos, incorporando reconocimiento automático de gastos mediante IA a partir de imágenes, comprobantes y archivos PDF.",
-      "tags": [
-        "Kotlin",
-        "Android",
-        "Supabase",
-        "IA"
-      ],
-      "linkLabel": "Ver en Google Play",
-      "linkUrl": "play.google.com/store/apps/details?id=com.onidevti.trakkerai"
-    },
-    {
-      "index": "04",
-      "title": "The Cuban Touch",
-      "description": "Plataforma web de delivery y pedidos de comida online, diseñada, desarrollada y lanzada como MVP listo para producción con menú digital, carrito de compras y gestión de pedidos.",
-      "tags": [
-        "Astro",
-        "React",
-        "Supabase",
-        "Vercel"
-      ],
-      "linkLabel": "thecubantouch.com.br",
-      "linkUrl": "thecubantouch.com.br"
-    },
-    {
-      "index": "05",
       "title": "MCM — MikroTik Network Manager",
-      "description": "Suite integral para orquestación, aprovisionamiento y QoS en routers MikroTik (RouterOS). Combina cliente desktop nativo (macOS/Windows), panel web y agente permanente headless en Oracle VPS. Gestiona colas simples, Queue Tree y grupos PCQ con políticas de aislamiento, escaneo de frecuencias inalámbricas, topología de red y respaldos SFTP cifrados.",
+      "image": "mcm",
+      "imageAlt": "Lista de equipos en MCM Network Manager con routers de demostración",
+      "description": "Administración, aprovisionamiento y QoS para routers MikroTik. Combina cliente de escritorio (macOS/Windows), panel web y un agente permanente en un VPS. Incluye instalador guiado, alertas de seguridad, topología de red, respaldos SFTP cifrados y un modo local que no necesita servidor.",
       "tags": [
         "Python",
         "FastAPI",
@@ -87,68 +74,61 @@
         "Paramiko",
         "WireGuard",
         "PyInstaller"
-      ],
-      "linkLabel": "github.com/onielgzlez",
-      "linkUrl": "github.com/onielgzlez",
-      "featured": true
+      ]
+    }
+  ],
+  "moreProjects": [
+    {
+      "title": "TaskFlow",
+      "description": "Gestión de proyectos multi-tenant para equipos de software, con un servidor MCP para que agentes de IA ejecuten tareas.",
+      "linkLabel": "flow.onidevti.dev",
+      "linkUrl": "flow.onidevti.dev"
     },
     {
-      "index": "06",
-      "title": "Hermes — Autonomous Agent & Ops",
-      "description": "Plataforma de agentes autónomos y observabilidad para infraestructura en Oracle Cloud. Orquesta tareas críticas mediante systemd timers, monitores de host y seguridad preventiva (Fail2Ban/SSH). Integra un bridge bidireccional para WhatsApp y Telegram, centralizando alertas y eventos de red de toda la flota.",
-      "tags": [
-        "Python",
-        "Node.js",
-        "Docker",
-        "Systemd",
-        "Telegram API",
-        "WhatsApp",
-        "Oracle Cloud"
-      ],
-      "linkLabel": "github.com/onielgzlez",
-      "linkUrl": "github.com/onielgzlez"
+      "title": "TrakkerAi",
+      "description": "App Android de gastos que los reconoce a partir de imágenes, comprobantes y archivos PDF.",
+      "linkLabel": "Ver en Google Play",
+      "linkUrl": "play.google.com/store/apps/details?id=com.onidevti.trakkerai"
     },
     {
-      "index": "07",
+      "title": "The Cuban Touch",
+      "description": "Pedidos de comida online con menú digital, carrito y gestión de pedidos.",
+      "linkLabel": "thecubantouch.com.br",
+      "linkUrl": "thecubantouch.com.br"
+    },
+    {
+      "title": "OniDev Lab",
+      "description": "Canal de videos técnicos sobre redes, Wi-Fi y software.",
+      "linkLabel": "Ver en YouTube",
+      "linkUrl": "www.youtube.com/@onidevlab"
+    },
+    {
+      "title": "OniDesk",
+      "description": "Escritorio remoto autoalojado, basado en RustDesk, con consola y cliente web propios.",
+      "linkLabel": "Ver código del cliente",
+      "linkUrl": "github.com/onielgzlez/onidesk-client"
+    },
+    {
+      "title": "Tasks Studio",
+      "description": "Tablero de tareas en React, pensado para el teclado, con su propia API.",
+      "linkLabel": "Ver código",
+      "linkUrl": "github.com/onielgzlez/tasks-ui"
+    },
+    {
+      "title": "Hermes",
+      "description": "Agente autónomo en Oracle Cloud que vigila servidores y redes y se maneja desde Telegram y WhatsApp."
+    },
+    {
       "title": "Solarman Energy Monitor",
-      "description": "Sistema de telemetría IoT en tiempo real para inversores solares fotovoltaicos y bancos de almacenamiento con baterías mediante protocolo Modbus/uModbus. Integrado con Hermes para recolección continua de métricas, análisis de generación/consumo y despacho de alertas tempranas ante cortes en la red.",
-      "tags": [
-        "Python",
-        "Modbus",
-        "IoT",
-        "Solar Telemetry",
-        "Hermes"
-      ],
-      "linkLabel": "github.com/onielgzlez",
-      "linkUrl": "github.com/onielgzlez"
+      "description": "Telemetría en tiempo real de inversores solares y baterías por Modbus, con alertas de cortes."
     },
     {
-      "index": "08",
       "title": "LTE Control Center",
-      "description": "Panel local de telemetría celular y gestión SMS para módems Huawei LTE (B311-221) accesible por LAN y WireGuard. Supervisa métricas de radiofrecuencia (RSRP, RSRQ, SINR), bandas y tráfico en tiempo real, integrando alertas automatizadas a Telegram ante caídas de enlace o nuevos mensajes.",
-      "tags": [
-        "FastAPI",
-        "Python",
-        "SQLite",
-        "Telegram API",
-        "WireGuard"
-      ],
-      "linkLabel": "github.com/onielgzlez",
-      "linkUrl": "github.com/onielgzlez"
+      "description": "Panel local para módems Huawei LTE: señal, tráfico, SMS y alertas por Telegram."
     },
     {
-      "index": "09",
-      "title": "CLAVE — Voice AI Assistant",
-      "description": "Asistente de voz autónomo para macOS inspirado en JARVIS. Orquesta modelos locales de reconocimiento de voz (Whisper) y síntesis de habla (Piper) con Claude para ejecutar comandos de sistema (batería, volumen, brillo, red), control de ventanas, domótica y automatizaciones por voz.",
-      "tags": [
-        "Python",
-        "Claude API",
-        "Whisper",
-        "Piper TTS",
-        "macOS"
-      ],
-      "linkLabel": "github.com/onielgzlez",
-      "linkUrl": "github.com/onielgzlez"
+      "title": "CLAVE",
+      "description": "Asistente de voz para macOS con reconocimiento y síntesis de voz locales, y Claude."
     }
   ],
   "stack": [
@@ -275,14 +255,11 @@
     "downloadCV": "Descargar CV",
     "cvUrl": "/Oniel-Gonzalez-CV-es.pdf",
     "certificate": "Ver certificado",
-    "portfolio": "01 — PORTAFOLIO",
     "featuredProjects": "Proyectos destacados",
+    "moreProjects": "Otros proyectos",
     "projectsIntro": "Una selección de productos llevados de la idea a producción.",
-    "technologies": "02 — TECNOLOGÍAS",
     "techStack": "Tech Stack",
-    "career": "03 — TRAYECTORIA",
     "experience": "Experiencia",
-    "contact": "04 — CONTACTO",
     "contactStart": "¿Construimos algo",
     "contactEmphasis": "extraordinario",
     "contactEnd": "?",
