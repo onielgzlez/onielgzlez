@@ -62,60 +62,58 @@ const year = new Date().getFullYear();
     <header
       class="fixed inset-x-0 top-0 z-40 border-b border-line bg-ink-950/90 px-6 backdrop-blur-xl"
     >
-      <nav
-        class="mx-auto flex max-w-6xl items-center justify-between gap-2 pt-4"
-        aria-label={ui.navigation}
-      >
-        <a href="#top" class="group flex items-center font-display text-lg font-medium tracking-tight">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 py-3 lg:flex-nowrap">
+        <a href="#top" class="font-display text-base font-medium tracking-tight">
           <span class="text-fog">ONIDEVTI</span><span class="text-accent">.dev</span>
         </a>
 
-        <ul class="hidden items-center gap-8 md:flex">
-          {
-            navLinks.map((link) => (
+        <nav aria-label={ui.navigation} class="order-last mt-2 w-full lg:order-none lg:mt-0 lg:w-auto">
+          <ul class="flex justify-between gap-2 sm:justify-start sm:gap-8">
+            {navLinks.map((link) => (
               <li>
                 <a
                   href={link.href}
-                  class="relative font-mono text-xs tracking-wide text-mist transition-colors duration-300 hover:text-fog after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:after:w-full"
+                  class="block py-2 font-mono text-xs text-mist underline-offset-4 transition-colors hover:text-fog hover:underline"
                 >
                   {link.label}
                 </a>
               </li>
-            ))
-          }
-        </ul>
-
-        <a
-          href="#contacto"
-          class="whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-2.5 py-1.5 font-mono text-xs text-accent sm:px-4 transition-all duration-300 hover:border-accent/60 hover:bg-accent/10"
-        >
-          {ui.talk}
-        </a>
-      </nav>
-      <div class="mx-auto flex max-w-6xl items-center justify-end gap-4 py-2">
-        <nav aria-label={ui.language} class="flex gap-4 font-mono text-xs">
-          {locales.map((language) => (
-            <a href={`/${language}/`} lang={languageTags[language]} hreflang={languageTags[language]}
-              aria-current={locale === language ? 'page' : undefined}
-              class:list={["transition-colors hover:text-accent", locale === language ? "text-accent underline underline-offset-4" : "text-mist"]}>
-              {{ en: 'English', es: 'Español', 'pt-br': 'Português (BR)' }[language]}
-            </a>
-          ))}
+            ))}
+          </ul>
         </nav>
-        <button
-          id="theme-toggle"
-          type="button"
-          aria-label={ui.theme}
-          class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-mist transition-all duration-300 hover:border-accent/50 hover:text-accent"
-        >
-          <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <nav id="language-nav" aria-label={ui.language} class="flex font-mono text-xs">
+            {locales.map((language) => (
+              <a href={`/${language}/`} lang={languageTags[language]} hreflang={languageTags[language]}
+                aria-current={locale === language ? 'page' : undefined}
+                aria-label={{ en: 'English', es: 'Español', 'pt-br': 'Português (BR)' }[language]}
+                class:list={["px-2 py-2 underline-offset-4 transition-colors hover:text-accent", locale === language ? "text-accent underline" : "text-mist"]}>
+                {{ en: 'EN', es: 'ES', 'pt-br': 'PT' }[language]}
+              </a>
+            ))}
+          </nav>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label={ui.theme}
+            class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-mist transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <svg data-icon="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg data-icon="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <a
+            href="#contacto"
+            class="hidden whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-4 py-2 font-mono text-xs text-accent transition-colors hover:border-accent/60 hover:bg-accent/10 sm:block"
+          >
+            {ui.talk}
+          </a>
+        </div>
       </div>
     </header>
 
@@ -124,23 +122,22 @@ const year = new Date().getFullYear();
       <section class="px-6 pb-12 pt-36 sm:pt-40">
         <div class="mx-auto max-w-6xl">
           <div>
-            <h1 class="font-display text-[2.6rem] font-medium leading-[1.04] tracking-tight text-fog sm:text-6xl lg:text-[4.1rem]">
-              <span class="load-in block text-mist text-2xl font-normal sm:text-3xl" style="animation-delay: 0.12s">{ui.hello}</span>
-              <span class="load-in block italic text-accent" style="animation-delay: 0.2s">Oniel González.</span>
-              <span class="load-in mt-2 block text-fog" style="animation-delay: 0.3s">
+            <h1 class="font-display text-4xl font-medium leading-tight tracking-tight text-fog sm:text-6xl sm:leading-tight">
+              <span class="block text-2xl font-normal text-mist">{ui.hello}</span>
+              <span class="block italic text-accent">Oniel González.</span>
+              <span class="mt-2 block text-fog">
                 Senior Full-Stack Developer <span class="text-mist">&amp;</span> Tech Lead.
               </span>
             </h1>
 
             <p
-              class="load-in mt-8 max-w-xl text-pretty text-base leading-relaxed text-mist sm:text-lg"
-              style="animation-delay: 0.42s"
+              class="mt-8 max-w-xl text-pretty text-base leading-relaxed text-mist"
             >
               {ui.intro}
             </p>
-            <p class="load-in mt-4 text-base text-fog sm:text-lg" style="animation-delay: 0.48s">{ui.available}.</p>
+            <p class="mt-4 text-base text-fog">{ui.available}.</p>
 
-            <div class="load-in mt-10 flex flex-wrap items-center gap-4" style="animation-delay: 0.54s">
+            <div class="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href="#proyectos"
                 class="inline-flex items-center rounded-full border border-transparent bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-colors duration-300 hover:bg-accent-soft"
@@ -194,16 +191,16 @@ const year = new Date().getFullYear();
             {featuredProjects.map((project, i) => <FeaturedProject {...project} eager={i === 0} />)}
           </div>
 
-          <h3 class="mt-20 font-display text-2xl font-medium text-fog sm:text-3xl">{ui.moreProjects}</h3>
+          <h3 class="mt-20 font-display text-2xl font-medium text-fog">{ui.moreProjects}</h3>
           <ul class="mt-6 divide-y divide-line border-y border-line">
             {moreProjects.map((project) => (
-              <li class="grid gap-x-6 gap-y-1 py-4 md:grid-cols-[220px_1fr_170px] md:items-baseline">
+              <li class:list={["relative grid gap-x-6 gap-y-1 py-4 md:grid-cols-[220px_1fr_170px] md:items-baseline", project.linkUrl && "transition-colors hover:bg-surface"]}>
                 <h4 class="font-medium text-fog">{project.title}</h4>
                 <p class="text-sm leading-relaxed text-mist">{project.description}</p>
                 {project.linkUrl && (
                   <a href={`https://${project.linkUrl}`} target="_blank" rel="noopener noreferrer"
                     aria-label={`${project.title}: ${project.linkLabel}`}
-                    class="justify-self-start py-1 text-sm text-accent underline underline-offset-4 hover:text-fog">
+                    class="justify-self-start py-1 text-sm text-accent underline underline-offset-4 after:absolute after:inset-0">
                     {project.linkLabel}
                   </a>
                 )}
@@ -226,12 +223,12 @@ const year = new Date().getFullYear();
             {
               stack.map((group) => (
                 <div class="grid items-center gap-5 py-7 sm:grid-cols-[220px_1fr]">
-                  <h3 class="font-mono text-xs uppercase tracking-[0.18em] text-mist">
+                  <h3 class="text-sm font-medium text-fog">
                     {group.label}
                   </h3>
-                  <ul class="flex flex-wrap gap-2.5">
+                  <ul class="flex flex-wrap gap-2">
                     {group.items.map((item) => (
-                      <li class="rounded-lg border border-line bg-ink-800/60 px-3.5 py-1.5 text-sm text-fog/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:text-accent">
+                      <li class="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-mist">
                         {item}
                       </li>
                     ))}
@@ -268,14 +265,7 @@ const year = new Date().getFullYear();
                     <h3 class="font-display text-2xl font-medium text-fog">
                       {job.company}
                     </h3>
-                    <span
-                      class:list={[
-                        "font-mono text-xs",
-                        job.current
-                          ? "rounded-full bg-accent/10 px-2.5 py-0.5 text-accent"
-                          : "text-mist",
-                      ]}
-                    >
+                    <span class="font-mono text-xs text-mist">
                       {job.period}
                     </span>
                   </div>
@@ -302,13 +292,13 @@ const year = new Date().getFullYear();
       <!-- ============================ CONTACTO ============================ -->
       <section id="contacto" class="px-6 py-20">
         <div class="relative mx-auto max-w-6xl rounded-3xl border border-line bg-ink-900 px-6 py-16 text-center sm:px-12">
-          <h2 class="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-fog sm:text-6xl">
-            {ui.contactStart} <span class="italic text-accent">{ui.contactEmphasis}</span>{ui.contactEnd}
+          <h2 class="mx-auto max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-fog sm:text-5xl">
+            {ui.contactTitle}
           </h2>
 
           <a
             href="mailto:oniel.gzlez@gmail.com"
-            class="group mt-10 inline-flex items-center gap-3 font-display text-xl text-fog transition-colors duration-300 hover:text-accent sm:text-2xl"
+            class="group mt-10 inline-flex items-center gap-3 font-display text-base text-fog transition-colors duration-300 hover:text-accent sm:text-2xl"
           >
             <span class="border-b border-line pb-1 transition-colors duration-300 group-hover:border-accent">oniel.gzlez@gmail.com</span>
           </a>
@@ -344,6 +334,16 @@ const year = new Date().getFullYear();
       document.getElementById("theme-toggle")?.addEventListener("click", () => {
         const isLight = document.documentElement.classList.toggle("light");
         localStorage.setItem("theme", isLight ? "light" : "dark");
+      });
+
+      // Open the other language at the section being read, not at the top.
+      document.getElementById("language-nav")?.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link) return;
+        const section = [...document.querySelectorAll("main section[id]")]
+          .filter((item) => item.getBoundingClientRect().top <= innerHeight / 2)
+          .pop();
+        link.hash = section ? section.id : "";
       });
     </script>
   </body>

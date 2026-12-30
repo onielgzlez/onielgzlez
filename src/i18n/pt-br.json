@@ -145,7 +145,7 @@
       ]
     },
     {
-      "label": "Frameworks e Protocolos",
+      "label": "Frameworks e protocolos",
       "items": [
         "Laravel",
         "Astro",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "label": "Bancos de Dados e BaaS",
+      "label": "Bancos de dados e BaaS",
       "items": [
         "PostgreSQL",
         "MySQL",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "label": "DevOps, Redes e Ferramentas",
+      "label": "DevOps, redes e ferramentas",
       "items": [
         "Docker",
         "Linux SysAdmin",
@@ -186,12 +186,12 @@
     {
       "company": "ONIDEV TI LTDA",
       "role": "Technology Leader / Founder",
-      "period": "Atual",
+      "period": "Presente",
       "current": true,
       "details": [
         "Lidero a direção técnica, a arquitetura e a infraestrutura de software para clientes independentes e produtos internos de alta disponibilidade.",
         "Projeto e opero a plataforma autônoma de observabilidade e agentes de IA (Hermes) na Oracle Cloud, integrando telemetria de energia solar (Solarman), controle celular (LTE) e gestão avançada de redes MikroTik (MCM).",
-        "Gerencio ambientes de desenvolvimento de ciclo completo, resolvendo conflitos complexos de dependências de pacotes e executando migrações de ambiente para Laravel 13 de forma fluida."
+        "Gerencio ambientes de desenvolvimento de ciclo completo, resolvendo conflitos complexos de dependências de pacotes e migrando ambientes para Laravel 13."
       ]
     },
     {
@@ -215,8 +215,8 @@
       "details": [
         "Iniciei e projetei uma importante atualização arquitetural da plataforma Kunapak Admin, com um stack desacoplado de Astro e Laravel para modernizar os fluxos administrativos e otimizar os recursos do sistema.",
         "Reorganizei a infraestrutura de servidores no Dokploy, migrando de um modelo centralizado para um distribuído ao separar bancos de dados, APIs e aplicações frontend para maximizar a estabilidade.",
-        "Dockerizei toda a suíte de produtos de TI da empresa (Backend, API, Frontend), acelerando a velocidade de desenvolvimento em até 80%.",
-        "Implementei APIs padronizadas, alcançando uma melhoria de 40% na qualidade do produto entregue e um aumento de 25% no desempenho web.",
+        "Dockerizei toda a suíte de produtos de TI da empresa (Backend, API, Frontend) para acelerar o desenvolvimento.",
+        "Implementei APIs padronizadas que melhoraram a qualidade do produto e o desempenho web.",
         "Projetei integrações com serviços externos como Channel Managers, Booking Engines e Power BI para uma automação de dados sofisticada.",
         "Implantei e mantive infraestrutura VPS, além de configurar e gerenciar o servidor interno de GitLab."
       ]
@@ -229,7 +229,7 @@
       "current": false,
       "details": [
         "Introduzi e implementei ferramentas rigorosas de controle de qualidade de código em todo o departamento de engenharia.",
-        "Supervisionei e mentorei a equipe de desenvolvimento, melhorando o desempenho e acelerando os ciclos de desenvolvimento em mais de 30%.",
+        "Supervisionei e mentorei a equipe de desenvolvimento, melhorando o desempenho e encurtando os ciclos de desenvolvimento.",
         "Redigi e implementei documentação abrangente para a API do Unidos e os principais sistemas backend."
       ]
     },
@@ -251,7 +251,7 @@
     "available": "Disponível para novos projetos",
     "hello": "Olá, sou",
     "intro": "Mais de 10 anos de experiência projetando arquiteturas escaláveis, desenvolvendo aplicações web de alto desempenho e integrando soluções com Inteligência Artificial.",
-    "viewProjects": "Ver Projetos",
+    "viewProjects": "Ver projetos",
     "downloadCV": "Baixar CV",
     "cvUrl": "/Oniel-Gonzalez-CV-pt-br.pdf",
     "certificate": "Ver certificado",
@@ -260,9 +260,7 @@
     "projectsIntro": "Uma seleção de produtos levados da ideia à produção.",
     "techStack": "Stack de tecnologias",
     "experience": "Experiência",
-    "contactStart": "Vamos construir algo",
-    "contactEmphasis": "extraordinário",
-    "contactEnd": "?",
+    "contactTitle": "Conte-me sobre o seu projeto",
     "builtWith": "Feito com",
     "language": "Idioma",
     "description": "Oniel González — Senior Full-Stack Developer & Tech Lead. Mais de 10 anos projetando arquiteturas escaláveis, aplicações web de alto desempenho e integrações com IA."

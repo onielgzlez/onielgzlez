@@ -63,3 +63,25 @@ test('featured projects show a described screenshot that exists in the build', (
     }
   }
 });
+
+test('changing language opens the section being read', () => {
+  const html = readFileSync(new URL('../dist/en/index.html', import.meta.url), 'utf8');
+  const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1]).find((source) => source.includes('language-nav'));
+  for (const [tops, expected] of [
+    [[700, 3000, 4000], ''], [[-900, 200, 1500], 'stack'], [[-4000, -2000, -500], 'experiencia'],
+  ]) {
+    const ids = ['proyectos', 'stack', 'experiencia'];
+    const link = { hash: '' };
+    let click;
+    runInNewContext(script, {
+      innerHeight: 900,
+      document: {
+        getElementById: (id) => ({ addEventListener: (_, handler) => { if (id === 'language-nav') click = handler; } }),
+        querySelectorAll: () => ids.map((id, i) => ({ id, getBoundingClientRect: () => ({ top: tops[i] }) })),
+      },
+    });
+    click({ target: { closest: () => link } });
+    assert.equal(link.hash, expected);
+  }
+});

@@ -30,7 +30,7 @@ if (!screenshot) throw new Error(`Missing project image: ${image}`);
     class:list={["h-auto w-full rounded-xl border border-line transition-colors duration-300", linkUrl && "group-hover:border-accent/50"]}
   />
   <div>
-    <h3 class="font-display text-2xl font-medium leading-tight text-fog sm:text-3xl">{title}</h3>
+    <h3 class="font-display text-2xl font-medium leading-tight text-fog">{title}</h3>
     <p class="mt-4 text-pretty leading-relaxed text-mist">{description}</p>
     <ul class="mt-6 flex flex-wrap gap-2">
       {tags.map((tag) => (

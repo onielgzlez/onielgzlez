@@ -67,8 +67,7 @@
 /*  Base                                                               */
 /* ------------------------------------------------------------------ */
 html {
-  scroll-behavior: smooth;
-  /* The fixed header is about 6rem tall; each section adds 5rem of its own padding. */
+  /* The fixed header is about 6rem tall (4rem on wide screens); each section adds 5rem of its own padding. */
   scroll-padding-top: 3rem;
   -webkit-text-size-adjust: 100%;
 }
@@ -110,19 +109,7 @@ body {
 /*  Motion                                                             */
 /* ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero — staggered load-in */
-  .load-in {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  html {
+    scroll-behavior: smooth;
   }
 }

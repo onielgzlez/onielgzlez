@@ -145,7 +145,7 @@
       ]
     },
     {
-      "label": "Frameworks & Protocols",
+      "label": "Frameworks and protocols",
       "items": [
         "Laravel",
         "Astro",
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "label": "Databases & BaaS",
+      "label": "Databases and BaaS",
       "items": [
         "PostgreSQL",
         "MySQL",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "label": "DevOps, Networks & Tools",
+      "label": "DevOps, networks, and tools",
       "items": [
         "Docker",
         "Linux SysAdmin",
@@ -186,12 +186,12 @@
     {
       "company": "ONIDEV TI LTDA",
       "role": "Technology Leader / Founder",
-      "period": "Current",
+      "period": "Present",
       "current": true,
       "details": [
         "I lead technical strategy, software architecture, and infrastructure for independent clients and highly available internal products.",
         "I design and operate the autonomous observability and AI agent platform (Hermes) on Oracle Cloud, integrating solar energy telemetry (Solarman), cellular control (LTE), and advanced MikroTik network management (MCM).",
-        "I manage full-cycle development environments, resolving complex package dependency conflicts and carrying out seamless environment migrations to Laravel 13."
+        "I manage full-cycle development environments, resolving complex package dependency conflicts and migrating environments to Laravel 13."
       ]
     },
     {
@@ -215,8 +215,8 @@
       "details": [
         "I initiated and designed a major architectural upgrade of the Kunapak Admin platform, using a decoupled Astro and Laravel stack to modernize administrative workflows and enhance system capabilities.",
         "I reorganized server infrastructure in Dokploy, moving from a centralized model to a distributed one by separating databases, APIs, and frontend applications to maximize stability.",
-        "I containerized the company’s entire IT product suite (Backend, API, Frontend) with Docker, accelerating development by up to 80%.",
-        "I implemented standardized APIs, improving delivered product quality by 40% and web performance by 25%.",
+        "I containerized the company’s entire IT product suite (Backend, API, Frontend) with Docker to speed up development.",
+        "I implemented standardized APIs that improved product quality and web performance.",
         "I designed integrations with external services such as Channel Managers, Booking Engines, and Power BI for advanced data automation.",
         "I deployed and maintained VPS infrastructure, and set up and managed the internal GitLab server."
       ]
@@ -229,7 +229,7 @@
       "current": false,
       "details": [
         "I introduced and implemented rigorous code quality tools across the engineering department.",
-        "I supervised and mentored the development team, improving performance and accelerating development cycles by more than 30%.",
+        "I supervised and mentored the development team, improving performance and shortening development cycles.",
         "I wrote and implemented comprehensive documentation for the Unidos API and core backend systems."
       ]
     },
@@ -251,18 +251,16 @@
     "available": "Available for new projects",
     "hello": "Hi, I’m",
     "intro": "Over 10 years of experience designing scalable architectures, building high-performance web applications, and integrating Artificial Intelligence solutions.",
-    "viewProjects": "View Projects",
+    "viewProjects": "View projects",
     "downloadCV": "Download CV",
     "cvUrl": "/Oniel-Gonzalez-CV-en.pdf",
     "certificate": "View certificate",
     "featuredProjects": "Featured projects",
     "moreProjects": "More projects",
     "projectsIntro": "A selection of products taken from idea to production.",
-    "techStack": "Tech Stack",
+    "techStack": "Tech stack",
     "experience": "Experience",
-    "contactStart": "Shall we build something",
-    "contactEmphasis": "extraordinary",
-    "contactEnd": "?",
+    "contactTitle": "Tell me about your project",
     "builtWith": "Built with",
     "language": "Language",
     "description": "Oniel González — Senior Full-Stack Developer & Tech Lead. Over 10 years designing scalable architectures, high-performance web applications, and AI integrations."
