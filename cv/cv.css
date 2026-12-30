@@ -1,0 +1,16 @@
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.4pt/1.5 Arial, Helvetica, sans-serif; color: #1a2233; }
+h1 { margin: 0; font-size: 21pt; line-height: 1.2; letter-spacing: .02em; color: #0c1426; }
+.role { margin: 5pt 0; font-size: 11.4pt; font-weight: 700; color: #123f72; }
+.contact { margin: 0; padding-bottom: 8pt; border-bottom: 2pt solid #123f72; font-size: 9.2pt; color: #4a5568; }
+h2 { margin: 16pt 0 7pt; padding-bottom: 4pt; border-bottom: .8pt solid #c3d0de; font-size: 12.6pt; line-height: 1.2; letter-spacing: .06em; color: #123f72; break-after: avoid; }
+h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12pt; margin: 10pt 0 3pt; font-size: 11pt; line-height: 1.4; color: #0c1426; break-after: avoid; }
+h3 span { font-size: 9.4pt; font-weight: 400; color: #4a5568; white-space: nowrap; }
+.stack { margin: 0 0 4pt; font-size: 9.2pt; color: #4a5568; break-after: avoid; }
+p { margin: 0 0 4pt; }
+ul { margin: 0; padding-left: 13pt; }
+li { margin-bottom: 3pt; break-inside: avoid; }
