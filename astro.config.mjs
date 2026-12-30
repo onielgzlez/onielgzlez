@@ -4,7 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://onidevti.dev",
+  // The bare domain redirects here, so canonical URLs must use www.
+  site: "https://www.onidevti.dev",
   i18n: {
     defaultLocale: "en",
     locales: ["en", "es", "pt-br"],

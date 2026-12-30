@@ -9,6 +9,7 @@ interface Props { locale: Locale; detectLocale?: boolean; }
 const { locale, detectLocale = false } = Astro.props;
 const { navLinks, featuredProjects, moreProjects, stack, experience, ui } = dictionaries[locale];
 const canonical = new URL(`/${locale}/`, Astro.site);
+const title = 'Oniel González — Senior Full-Stack Developer & Tech Lead';
 const year = new Date().getFullYear();
 ---
 
@@ -40,7 +41,18 @@ const year = new Date().getFullYear();
       location.replace(`/${locale}/${location.search}${location.hash}`);
     </script>}
     <Analytics />
-    <title>Oniel González — Senior Full-Stack Developer & Tech Lead</title>
+    <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="onidevti.dev" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={ui.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={{ en: 'en_US', es: 'es_ES', 'pt-br': 'pt_BR' }[locale]} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

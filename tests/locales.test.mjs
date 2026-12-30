@@ -36,7 +36,7 @@ test('localized pages have translated content, metadata and stable direct links'
     const html = readFileSync(new URL(`../dist/${locale}/index.html`, import.meta.url), 'utf8');
     assert.ok(html.includes(`lang="${tag}"`));
     assert.ok(html.includes(greeting));
-    assert.ok(html.includes(`rel="canonical" href="https://onidevti.dev/${locale}/"`));
+    assert.ok(html.includes(`rel="canonical" href="https://www.onidevti.dev/${locale}/"`));
     assert.ok(!html.includes('location.replace'));
     for (const target of ['en', 'es', 'pt-br']) assert.ok(html.includes(`href="/${target}/"`));
     const dictionary = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url)));
@@ -83,5 +83,19 @@ test('changing language opens the section being read', () => {
     });
     click({ target: { closest: () => link } });
     assert.equal(link.hash, expected);
+  }
+});
+
+test('shared links have a preview and search engines find every language', () => {
+  const read = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
+  const sitemap = read('sitemap.xml');
+  assert.ok(read('robots.txt').includes('Sitemap: https://www.onidevti.dev/sitemap.xml'));
+  for (const locale of ['en', 'es', 'pt-br']) {
+    const html = read(`${locale}/index.html`);
+    const url = `https://www.onidevti.dev/${locale}/`;
+    assert.ok(sitemap.includes(`<loc>${url}</loc>`));
+    assert.ok(html.includes(`property="og:url" content="${url}"`));
+    const image = html.match(/property="og:image" content="([^"]+)"/)[1];
+    assert.ok(existsSync(new URL(`../dist${new URL(image).pathname}`, import.meta.url)));
   }
 });
